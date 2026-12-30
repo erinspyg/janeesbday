@@ -1,0 +1,1120 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anjani ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#e9b9c4;
+  --dark:#9e697d;
+  --cream:#fff9f5;
+  --text:#765b69;
+  --light:#fce9ed;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#fff7f7;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+
+button {
+  font-family:inherit;
+}
+
+#sky {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 20% 20%,#f5dce7,transparent 45%),
+    radial-gradient(ellipse at 80% 70%,#e8dff6,transparent 45%),
+    linear-gradient(135deg,#fff9f5,#fce9ef,#f5eafa);
+}
+
+#sky:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(#fff 1px,transparent 1.5px);
+  background-size:35px 35px;
+  opacity:.6;
+}
+
+.stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.star {
+  position:absolute;
+  color:white;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.3;transform:scale(.7)}
+  to {opacity:1;transform:scale(1.3)}
+}
+
+.screen {
+  display:none;
+  min-height:100vh;
+  width:100%;
+  padding:35px 20px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  animation:fade .8s ease;
+}
+
+.screen.active {
+  display:flex;
+}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:4px;
+  color:#ae8294;
+  text-transform:uppercase;
+  margin-bottom:17px;
+}
+
+h1,h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  color:#966b80;
+}
+
+h1 {
+  font-size:clamp(38px,9vw,65px);
+  line-height:1.2;
+}
+
+h2 {
+  font-size:30px;
+}
+
+.script {
+  font-family:'Dancing Script',cursive;
+  color:#bd829b;
+  font-size:35px;
+  margin-top:8px;
+}
+
+.subtitle {
+  color:#987d88;
+  font-size:13px;
+  line-height:1.9;
+  margin-top:17px;
+}
+
+.main-btn {
+  border:1px solid #dcb4c2;
+  color:white;
+  background:#b98299;
+  padding:14px 27px;
+  border-radius:35px;
+  margin-top:27px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  box-shadow:0 8px 20px #bd8ca42b;
+  transition:.3s;
+}
+
+.main-btn:hover {
+  transform:translateY(-4px);
+  background:#a86e88;
+}
+
+.music {
+  position:fixed;
+  top:17px;
+  right:17px;
+  z-index:30;
+  border:1px solid #e7c9d3;
+  background:#fffaf5e8;
+  color:#a06c84;
+  border-radius:30px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:11px;
+}
+
+.intro-heart {
+  font-size:75px;
+  margin-bottom:22px;
+  animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% {transform:translateY(-13px) rotate(5deg)}
+}
+
+.world {
+  max-width:800px;
+  width:100%;
+  margin:auto;
+}
+
+.world h1 {
+  font-size:clamp(34px,7vw,52px);
+}
+
+.world-desc {
+  font-size:12px;
+  color:#a08591;
+  line-height:1.8;
+  margin:12px 0 23px;
+}
+
+.progress-box {
+  max-width:420px;
+  margin:0 auto 25px;
+}
+
+.progress-text {
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:#987b89;
+  margin-bottom:8px;
+}
+
+.progress-track {
+  height:6px;
+  background:#f0dce4;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#d99bb4,#aa7caa);
+  transition:.5s;
+}
+
+.items {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px 22px;
+  max-width:760px;
+  margin:8px auto 0;
+  padding:12px 4px 24px;
+}
+
+.item {
+  border:0;
+  border-radius:0;
+  padding:8px 5px;
+  background:transparent;
+  box-shadow:none;
+  cursor:pointer;
+  transition:transform .35s ease, filter .35s ease;
+  width:112px;
+  min-height:125px;
+  animation:itemDrift 5s ease-in-out infinite;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  position:relative;
+}
+
+.item:nth-child(3n+1) { transform:translateY(8px) rotate(-7deg); animation-delay:-1.2s; }
+.item:nth-child(3n+2) { transform:translateY(-13px) rotate(6deg); animation-delay:-2.5s; }
+.item:nth-child(3n) { transform:translateY(16px) rotate(-3deg); animation-delay:-3.4s; }
+
+@keyframes itemDrift {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -13px; }
+}
+
+.item:hover {
+  transform:translateY(-13px) rotate(-5deg) scale(1.12);
+  background:transparent;
+  box-shadow:none;
+  filter:drop-shadow(0 8px 10px #bd8ca43b);
+}
+
+.item .emoji {
+  font-size:48px;
+  display:block;
+  filter:drop-shadow(0 5px 5px #bd8ca426);
+  animation:float 3.4s infinite ease-in-out;
+}
+
+.item:nth-child(3n+2) .emoji { animation-delay:.6s; }
+.item:nth-child(3n) .emoji { animation-delay:1.1s; }
+
+.item span:last-child {
+  font-size:11px;
+  color:#997688;
+  font-weight:600;
+  letter-spacing:.2px;
+  white-space:nowrap;
+}
+
+.item.done .emoji {
+  filter:drop-shadow(0 0 9px #d99bb4);
+}
+
+.item.done:after {
+  content:"✦";
+  position:absolute;
+  right:10px;
+  top:5px;
+  font-size:13px;
+  color:#bd829b;
+}
+
+.section-label {
+  font-family:'Dancing Script',cursive;
+  font-size:26px;
+  color:#b17e94;
+  margin:27px 0 13px;
+}
+
+.note {
+  font-size:11px;
+  color:#aa909a;
+  margin-top:25px;
+  line-height:1.8;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#5e435b6e;
+  backdrop-filter:blur(7px);
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.show {
+  display:flex;
+  animation:fade .4s;
+}
+
+.modal-card {
+  background:#fffaf7;
+  width:100%;
+  max-width:460px;
+  max-height:85vh;
+  overflow-y:auto;
+  border-radius:20px;
+  padding:35px 27px;
+  position:relative;
+  box-shadow:0 20px 70px #39243b35;
+  border:1px solid white;
+}
+
+.close {
+  position:absolute;
+  right:17px;
+  top:13px;
+  border:none;
+  background:none;
+  color:#ad8495;
+  font-size:24px;
+  cursor:pointer;
+}
+
+.modal-emoji {
+  font-size:45px;
+  margin-bottom:14px;
+}
+
+.modal-card h2 {
+  font-size:29px;
+  margin-bottom:15px;
+}
+
+.modal-card p {
+  color:#806d75;
+  font-size:13px;
+  line-height:2;
+  margin:12px 0;
+  text-align:left;
+}
+
+.modal-card .center {
+  text-align:center;
+}
+
+.modal-script {
+  font-family:'Dancing Script',cursive;
+  font-size:27px;
+  color:#b27c96;
+  margin:18px 0;
+}
+
+.wish-number {
+  color:#c18ca1;
+  font-size:12px;
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
+
+.cake {
+  font-size:90px;
+  cursor:pointer;
+  margin:22px;
+  transition:.3s;
+  display:inline-block;
+}
+
+.cake:hover {
+  transform:scale(1.1);
+}
+
+.candle {
+  display:inline-block;
+  animation:float 1s infinite;
+}
+
+.candle.out {
+  opacity:.4;
+  filter:grayscale(1);
+}
+
+.balloon {
+  position:fixed;
+  font-size:40px;
+  cursor:pointer;
+  animation:float 3s infinite ease-in-out;
+  z-index:5;
+  transition:.3s;
+}
+
+.balloon:hover {
+  transform:scale(1.3);
+}
+
+.letter {
+  background:#fff8f2;
+  padding:25px 21px;
+  border:1px solid #ead6cf;
+  text-align:left;
+  margin-top:15px;
+  box-shadow:inset 0 0 25px #f4e5dd;
+}
+
+.letter p {
+  font-size:12px;
+  line-height:2;
+  margin-bottom:14px;
+}
+
+.letter .signature {
+  font-family:'Dancing Script',cursive;
+  font-size:27px;
+  color:#b17d92;
+  text-align:right;
+}
+
+.final-lock {
+  font-size:58px;
+  margin:20px;
+}
+
+.footer {
+  color:#b194a1;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:35px;
+}
+
+.confetti {
+  position:fixed;
+  top:-15px;
+  pointer-events:none;
+  z-index:100;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+@media(max-width:480px) {
+  .items {gap:5px 2px;padding:5px 0}
+  .item {width:calc(33.333% - 2px);min-height:105px;padding:8px 2px}
+  .item .emoji {font-size:40px}
+  .item span:last-child {font-size:9px;white-space:normal}
+  .screen {padding:28px 15px}
+}
+</style>
+</head>
+
+<body>
+<audio id="birthdayAudio" src="birthday_music.wav" preload="auto" loop></audio>
+
+<div id="sky"></div>
+<div class="stars" id="stars"></div>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+  ♫ Music OFF
+</button>
+
+<!-- INTRO -->
+
+<section class="screen active" id="intro">
+
+  <div class="eyebrow">A special little surprise</div>
+
+  <div class="intro-heart">💗</div>
+
+  <h1>Hey, Anjani.</h1>
+
+  <div class="script">Something magical awaits you...</div>
+
+  <p class="subtitle">
+    Today is not just another ordinary day.<br>
+    Someone made a little world just for you.
+  </p>
+
+  <button class="main-btn" onclick="startWorld()">
+    OPEN YOUR SURPRISE ✧
+  </button>
+
+  <div class="footer">MADE WITH SINCERITY ♡</div>
+
+</section>
+
+
+<!-- MAIN WORLD -->
+
+<section class="screen" id="main">
+
+  <div class="world">
+
+    <div class="eyebrow">A day to celebrate you</div>
+
+    <h1>Happy 23rd Birthday!</h1>
+
+    <div class="script">Dear Anjani ♡</div>
+
+    <p class="world-desc">
+      Welcome to your little birthday world, Anjani. ♡<br>
+      Ada bunga, boneka, dan kejutan kecil yang lagi
+      beterbangan di sini. Coba tekan satu per satu, ya!
+      Setiap benda punya wish spesial buat kamu.
+    </p>
+
+    <div class="progress-box">
+      <div class="progress-text">
+        <span>Your little discoveries</span>
+        <span id="progressText">0 / 12</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="section-label">✧ A little something for you ✧</div>
+    <p class="note" style="margin:0 auto 12px">
+      Psst... jangan cuma dilihat. Tekan bunga, boneka,
+      dan benda-benda lucu ini untuk membuka pesan rahasia ♡
+    </p>
+
+    <div class="items">
+
+      <div class="item" data-id="gift" onclick="openItem('gift',this)">
+        <span class="emoji">🎁</span>
+        <span>Open Gift</span>
+      </div>
+
+      <div class="item" data-id="cake" onclick="openItem('cake',this)">
+        <span class="emoji">🎂</span>
+        <span>Birthday Cake</span>
+      </div>
+
+      <div class="item" data-id="letter" onclick="openItem('letter',this)">
+        <span class="emoji">💌</span>
+        <span>A Letter</span>
+      </div>
+
+      <div class="item" data-id="flower" onclick="openItem('flower',this)">
+        <span class="emoji">🌷</span>
+        <span>Flowers</span>
+      </div>
+
+      <div class="item" data-id="wish1" onclick="openItem('wish1',this)">
+        <span class="emoji">⭐</span>
+        <span>A little wish</span>
+      </div>
+
+      <div class="item" data-id="wish2" onclick="openItem('wish2',this)">
+        <span class="emoji">🌙</span>
+        <span>For your dreams</span>
+      </div>
+
+      <div class="item" data-id="wish3" onclick="openItem('wish3',this)">
+        <span class="emoji">🦋</span>
+        <span>Keep blooming</span>
+      </div>
+
+      <div class="item" data-id="wish4" onclick="openItem('wish4',this)">
+        <span class="emoji">☁️</span>
+        <span>Little happiness</span>
+      </div>
+
+      <div class="item" data-id="wish5" onclick="openItem('wish5',this)">
+        <span class="emoji">🌸</span>
+        <span>Good people</span>
+      </div>
+
+      <div class="item" data-id="wish6" onclick="openItem('wish6',this)">
+        <span class="emoji">💫</span>
+        <span>Bright future</span>
+      </div>
+
+      <div class="item" data-id="wish7" onclick="openItem('wish7',this)">
+        <span class="emoji">🧸</span>
+        <span>A reminder</span>
+      </div>
+
+      <div class="item" data-id="final" onclick="openItem('final',this)">
+        <span class="emoji">🔐</span>
+        <span>Last Surprise</span>
+      </div>
+
+    </div>
+
+    <p class="note">
+      Take your time, explore every little thing.<br>
+      Every click has a message waiting for you. ♡
+    </p>
+
+    <div class="footer">A LITTLE WORLD MADE JUST FOR ANJANI</div>
+
+  </div>
+
+</section>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+
+  <div class="modal-card">
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div id="modalContent"></div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+// STAR BACKGROUND
+
+const starContainer = document.getElementById('stars');
+
+for(let i=0;i<65;i++){
+  const s=document.createElement('span');
+  s.className='star';
+  s.innerHTML=['✦','✧','·','⋆'][Math.floor(Math.random()*4)];
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.fontSize=(8+Math.random()*13)+'px';
+  s.style.animationDelay=Math.random()*3+'s';
+  starContainer.appendChild(s);
+}
+
+
+// BACKGROUND MUSIC - ORIGINAL DREAMY INSTRUMENTAL
+const birthdayAudio = document.getElementById('birthdayAudio');
+let musicPlaying = false;
+
+async function playBirthdayMusic(){
+  try {
+    await birthdayAudio.play();
+    musicPlaying = true;
+    document.getElementById('musicBtn').innerHTML = '♫ Music ON';
+  } catch (error) {
+    // Browser may require another tap before allowing audio.
+    musicPlaying = false;
+    document.getElementById('musicBtn').innerHTML = '♫ Tap for music';
+  }
+}
+
+function toggleMusic(){
+  const btn = document.getElementById('musicBtn');
+  if (birthdayAudio.paused) {
+    playBirthdayMusic();
+  } else {
+    birthdayAudio.pause();
+    musicPlaying = false;
+    btn.innerHTML = '♫ Music OFF';
+  }
+}
+
+// SCREEN NAVIGATION
+
+function startWorld(){
+  showScreen('main');
+  playBirthdayMusic();
+  confetti(30);
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+
+// DISCOVERY SYSTEM
+
+const discovered=new Set();
+
+const total=12;
+
+function discover(id,element){
+  if(!discovered.has(id)){
+    discovered.add(id);
+    if(element)element.classList.add('done');
+    updateProgress();
+  }
+}
+
+function updateProgress(){
+  document.getElementById('progressText').textContent=
+    discovered.size+' / '+total;
+
+  document.getElementById('progressFill').style.width=
+    (discovered.size/total*100)+'%';
+}
+
+
+// ALL MESSAGES
+
+const wishes={
+
+gift:{
+ emoji:'🎁',
+ title:'A Little Gift for You',
+ body:`
+ <div class="center">
+   <div class="modal-script">Surprise, Anjani!</div>
+   <p class="center">
+   If I could give you one thing today,
+   it would be the ability to see yourself
+   through the eyes of people who appreciate you.
+   </p>
+   <p class="center">
+   I hope you realize how precious you are
+   and how much happiness you deserve.
+   </p>
+   <div class="modal-script">You deserve the best. ♡</div>
+ </div>`
+},
+
+cake:{
+ emoji:'🎂',
+ title:'Make a Birthday Wish',
+ body:`
+ <div class="center">
+   <p class="center">Close your eyes for a moment.</p>
+   <div class="cake" onclick="blowCandle(this)">🎂</div>
+   <p class="center" id="cakeText">
+   Tap the cake to blow your candles! 🕯️
+   </p>
+ </div>`
+},
+
+letter:{
+ emoji:'💌',
+ title:'A Little Talk for You',
+ body:`
+ <div class="letter">
+   <p>Dear Anjani,</p>
+
+   <p>
+   Sebenernya ada satu hal yang pengen aku sampaikan
+   juga di hari ulang tahunmu ini.
+   </p>
+
+   <p>
+   Aku mau minta maaf ya, buat beberapa kesalahan
+   yang mungkin selama enam bulan terakhir ini pernah
+   aku lakuin. Entah itu dari perkataan, sikap, atau
+   hal-hal lain yang mungkin tanpa sadar bikin kamu
+   kecewa atau nggak nyaman.
+   </p>
+
+   <p>
+   Aku sadar mungkin ada beberapa kali aku kurang
+   ngerti kamu, kurang peka sama keadaan, atau malah
+   melakukan hal yang seharusnya nggak aku lakuin.
+   Mungkin ada juga sikapku yang bikin kamu kepikiran
+   atau merasa nggak enak.
+   </p>
+
+   <p>
+   Aku nggak mau bilang kalau semua itu cuma karena
+   aku nggak sengaja, karena bagaimanapun aku tetap
+   harus belajar buat lebih ngerti dan menghargai
+   perasaan orang lain.
+   </p>
+
+   <p>
+   Aku tahu mungkin nggak semuanya bisa langsung
+   baik-baik aja cuma karena aku bilang maaf.
+   Tapi aku beneran pengen minta maaf, bukan sekadar
+   buat formalitas atau karena ini lagi hari ulang tahunmu.
+   </p>
+
+   <p>
+   Terima kasih juga ya buat enam bulan terakhir ini.
+   Buat waktu, cerita, dan semua hal yang udah kita
+   lewatin. Nggak semuanya selalu berjalan baik,
+   tapi tetap ada banyak hal yang aku hargai.
+   </p>
+
+   <p>
+   Semoga ke depannya aku bisa lebih baik lagi,
+   lebih ngerti, lebih bisa jaga sikap, dan nggak
+   mengulangi kesalahan yang sama.
+   </p>
+
+   <p>
+   Pokoknya, maaf ya, Anjani, kalau selama ini ada
+   hal-hal dari aku yang bikin kamu kecewa.
+   Aku harap kamu nggak menyimpan hal-hal buruk
+   itu sendirian.
+   </p>
+
+   <p>
+   Oh iya, sekali lagi happy 23rd birthday!
+   Semoga di umur yang sekarang ini makin banyak
+   hal baik yang datang ke kamu. Semoga semua yang
+   lagi kamu usahain bisa tercapai, selalu diberi
+   kesehatan, dan pastinya lebih banyak bahagianya.
+   </p>
+
+   <p>
+   Jangan lupa bahagia dan jangan terlalu keras
+   sama diri sendiri, ya!
+   </p>
+
+   <div class="signature">Once again, happy birthday! ♡</div>
+ </div>`
+},
+
+flower:{
+ emoji:'🌷',
+ title:'Flowers for You',
+ body:`
+ <div class="center">
+ <div style="font-size:65px">💐</div>
+ <div class="modal-script">A bouquet of happiness</div>
+ <p class="center">
+ May your days bloom like flowers,
+ even after the rainiest nights.
+ </p>
+ <p class="center">
+ Semoga hidupmu selalu punya ruang
+ untuk tumbuh, berkembang, dan bahagia
+ dengan caramu sendiri.
+ </p>
+ </div>`
+},
+
+wish1:{
+ emoji:'⭐',
+ title:'A Wish for Your Heart',
+ body:`
+<p>
+ I wish you peace.
+ Semoga hatimu selalu punya tempat untuk
+ beristirahat, bahkan ketika dunia terasa
+ begitu ramai dan melelahkan.
+ </p>
+ <div class="modal-script">May your heart feel lighter. ♡</div>`
+},
+
+wish2:{
+ emoji:'🌙',
+ title:'For All Your Dreams',
+ body:`
+<p>
+ Semoga semua mimpi yang selama ini kamu
+ simpan perlahan menemukan jalannya.
+ Jangan takut memulai sesuatu yang baru.
+ </p>
+ <p>
+ I hope you get everything you've been
+ quietly praying for.
+ </p>
+ <div class="modal-script">Keep dreaming, Anjani. ♡</div>`
+},
+
+wish3:{
+ emoji:'🦋',
+ title:'Keep Blooming',
+ body:`
+<p>
+ Semoga kamu terus bertumbuh menjadi
+ versi dirimu yang semakin kuat,
+ bijaksana, dan bahagia.
+ </p>
+ <p>
+ Don't be too hard on yourself.
+ You're allowed to grow at your own pace.
+ </p>
+ <div class="modal-script">Your own pace is enough. ♡</div>`
+},
+
+wish4:{
+ emoji:'☁️',
+ title:'Little Things, Big Happiness',
+ body:`
+<p>
+ Semoga hari-harimu dipenuhi hal-hal kecil
+ yang membuatmu tersenyum.
+ Kopi yang enak, kabar baik, tawa sederhana,
+ dan kejutan yang menyenangkan.
+ </p>
+ <div class="modal-script">More smiles, less worries. ♡</div>`
+},
+
+wish5:{
+ emoji:'🌸',
+ title:'Surrounded by Goodness',
+ body:`
+<p>
+ Semoga kamu selalu dikelilingi orang-orang
+ yang tulus, yang menghargaimu,
+ mendukungmu, dan tidak membuatmu
+ merasa harus menjadi orang lain.
+ </p>
+ <div class="modal-script">You deserve genuine love. ♡</div>`
+},
+
+wish6:{
+ emoji:'💫',
+ title:'A Beautiful Future',
+ body:`
+<p>
+ Semoga setiap langkah yang kamu ambil
+ membawa kamu lebih dekat kepada kehidupan
+ yang selama ini kamu impikan.
+ </p>
+ <p>
+ May opportunities find you,
+ and may you always have the courage
+ to take them.
+ </p>
+ <div class="modal-script">Your future is beautiful. ♡</div>`
+},
+
+wish7:{
+ emoji:'🧸',
+ title:'A Little Reminder',
+ body:`
+<p>
+ Anjani, jangan lupa bahagia, ya.
+ Jangan terlalu sering menyalahkan diri sendiri.
+ Jangan lupa memberi waktu untuk dirimu sendiri.
+ </p>
+ <p>
+ Kamu juga pantas mendapatkan perhatian,
+ pengertian, dan kebahagiaan.
+ </p>
+ <div class="modal-script">Never forget your worth. ♡</div>`
+},
+
+final:{
+ emoji:'🔐',
+ title:'One Last Surprise',
+ body:`
+ <div class="center">
+   <div class="final-lock">💗</div>
+   <div class="modal-script">You've found all the little wishes!</div>
+   <p class="center">
+   Thank you for exploring this little world.
+   But before you leave, here's one last thing...
+   </p>
+   <p class="center">
+   I hope the age of 23 brings you a kind
+   of happiness that stays, a peace that lasts,
+   and memories worth keeping.
+   </p>
+   <p class="center">
+   No matter how the past six months have been,
+   I genuinely wish you nothing but good things
+   in the chapter ahead.
+   </p>
+   <div class="modal-script">
+   Happy 23rd Birthday, Anjani! ♡
+   </div>
+ </div>`
+}
+
+};
+
+
+// OPEN INTERACTIVE OBJECT
+
+function openItem(id,element){
+
+  const data=wishes[id];
+
+  if(id==='final' && ['gift','cake','letter','flower','wish1','wish2','wish3','wish4','wish5','wish6','wish7'].some(key=>!discovered.has(key))){
+    showModal('🔐','Not Yet...','<p class="center">There are still some little surprises waiting for you. Explore the other objects first, Anjani! ♡</p>');
+    return;
+  }
+
+  discover(id,element);
+
+  showModal(data.emoji,data.title,data.body);
+
+  if(id==='final'){
+    confetti(100);
+  }
+}
+
+
+function showModal(emoji,title,body){
+  document.getElementById('modalContent').innerHTML=`
+    <div class="center">
+      <div class="modal-emoji">${emoji}</div>
+      <h2>${title}</h2>
+    </div>
+    ${body}
+  `;
+
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+}
+
+function outsideClose(e){
+  if(e.target.id==='modal')closeModal();
+}
+
+
+// CANDLE INTERACTION
+
+function blowCandle(el){
+  if(el.dataset.blown)return;
+
+  el.dataset.blown='yes';
+  el.innerHTML='🎂';
+  el.classList.add('out');
+
+  document.getElementById('cakeText').innerHTML=
+    '✨ Your wish has been sent to the universe! ✨<br><br>May it come true, Anjani. ♡';
+
+  confetti(30);
+}
+
+
+// BALLOON SURPRISES
+
+const balloonMessages=[
+  'May happiness find you every day. ♡',
+  'You are worthy of beautiful things.',
+  'A little reminder: you are enough.',
+  'May your dreams come true.',
+  'Keep smiling, Anjani! 🌷'
+];
+
+function addBalloons(){
+  for(let i=0;i<5;i++){
+    const b=document.createElement('div');
+    b.className='balloon';
+    b.innerHTML='🎈';
+    b.style.left=(8+i*19)+'%';
+    b.style.top=(75+(i%2)*8)+'%';
+    b.style.animationDelay=i*.4+'s';
+
+    b.onclick=()=>{
+      const msg=balloonMessages[i];
+
+      b.style.transform='scale(0)';
+      b.style.opacity='0';
+
+      setTimeout(()=>b.remove(),300);
+
+      showModal('🎈','A message for you',
+      `<p class="center">${msg}</p>
+       <div class="modal-script">A little happiness just for you ♡</div>`);
+
+      // Balloon messages are bonus surprises and do not affect the main progress.
+    };
+
+    document.body.appendChild(b);
+  }
+}
+
+addBalloons();
+
+
+// CONFETTI
+
+function confetti(amount){
+  const symbols=['♡','✦','🌸','✨','💗','✿'];
+
+  for(let i=0;i<amount;i++){
+    const c=document.createElement('span');
+    c.className='confetti';
+    c.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+    c.style.left=Math.random()*100+'vw';
+    c.style.fontSize=(12+Math.random()*15)+'px';
+    c.style.color='#c98fa8';
+    c.style.animationDuration=(3+Math.random()*4)+'s';
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),7500);
+  }
+}
+
+
+// ESC KEY
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
+});
+
+</script>
+
+</body>
+</html>
